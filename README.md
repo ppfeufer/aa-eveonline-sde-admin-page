@@ -40,6 +40,9 @@ ______________________________________________________________________
   - [Docker Installation](#docker-installation-1)
 - [Accessing the Admin Status Page](#accessing-the-admin-status-page)
 - [Changelog](#changelog)
+  - [0.0.3 - 2026-11-03](#003---2026-11-03)
+    - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -167,10 +170,23 @@ Access to the status page is restricted to users with the `eve_sde.admin_access`
 permission. You can assign this permission to a user or group via the Django admin
 interface.
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-To keep track of all changes, please read the
-[Changelog](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/blob/master/CHANGELOG.md).
+### [0.0.3](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.2...v0.0.3) - 2026-11-03<a name="003---2026-11-03"></a>
+
+#### Changed<a name="changed"></a>
+
+- Translations updated
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.10
+
+See the [full changelog](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 

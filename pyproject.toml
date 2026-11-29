@@ -59,3 +59,50 @@ version.path = "aa_eveonline_sde_admin_page/__init__.py"
 build.include = [
     "/aa_eveonline_sde_admin_page",
 ]
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+sections = [
+    "FUTURE",
+    "STDLIB",
+    "THIRDPARTY",
+    "DJANGO",
+    "ALLIANCEAUTH",
+    "SDE",
+    "FIRSTPARTY",
+    "LOCALFOLDER",
+]
+import_heading_stdlib = "Standard Library"
+import_heading_thirdparty = "Third Party"
+import_heading_firstparty = "Alliance Auth EVE Online SDE Admin Page"
+import_heading_allianceauth = "Alliance Auth"
+import_heading_django = "Django"
+import_heading_sde = "EVE Online SDE"
+known_allianceauth = [ "allianceauth", "esi" ]
+known_django = [ "django" ]
+known_sde = [ "eve_sde" ]
+
+[tool.flake8]
+exclude = [ ".git", "*migrations*", ".tox", "dist", "htmlcov" ]
+extend-ignore = [ "E203", "E266", "E501", "W503" ]
+max-line-length = 88
+max-complexity = 18
+select = [ "B", "C", "E", "F", "W", "T4", "B9" ]
+
+[tool.pylint]
+"MESSAGES CONTROL".disable = [
+    "attribute-defined-outside-init",
+    "fixme",
+    "format",
+    "import-error",
+    "protected-access",
+    "too-few-public-methods",
+    "ungrouped-imports",
+    "wrong-import-position",
+]
+MASTER.ignore-paths = [
+    "(.*)/migrations/",
+    "(.*)/tests/",
+    "testauth/",
+]

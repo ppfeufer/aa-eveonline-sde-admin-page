@@ -26,6 +26,7 @@ ______________________________________________________________________
 
 <!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
 
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Bare Metal Installation](#bare-metal-installation)
     - [Step 1: Install the App](#step-1-install-the-app)
@@ -47,6 +48,24 @@ ______________________________________________________________________
 ______________________________________________________________________
 
 ![EVE SDE Status Page](https://raw.githubusercontent.com/ppfeufer/aa-eveonline-sde-admin-page/refs/heads/master/docs/images/aa-eveonline-sde-admin-page.jpg "EVE SDE Status Page")
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                            | Version constraint |
+| ---------------------------------------------------------------------- | ------------------ |
+| Python                                                                 | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.2,<6`         |
+| [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 

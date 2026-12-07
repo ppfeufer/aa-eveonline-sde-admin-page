@@ -48,6 +48,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.1.0] - 2026-12-07
+
 ### Added
 
 - DataTables column mapping so the columns can be addressed by their names instead of
@@ -56,6 +58,10 @@ Section Order:
 ### Changed
 
 - Bump `django-eveonline-sde` dependency to >=2.0.0
+
+### Removed
+
+- Support for Python 3.11
 
 ## [0.0.3] - 2026-11-03
 
@@ -84,6 +90,7 @@ Section Order:
 [0.0.1]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/commits/v0.0.1 "v0.0.1"
 [0.0.2]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.1...v0.0.2 "v0.0.2"
 [0.0.3]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.2...v0.0.3 "v0.0.3"
-[in development]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.3...HEAD "In Development"
+[0.1.0]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.3...v0.1.0 "v0.1.0"
+[in development]: https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.1.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"

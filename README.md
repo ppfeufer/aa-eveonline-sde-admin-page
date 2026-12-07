@@ -40,7 +40,8 @@ ______________________________________________________________________
   - [Docker Installation](#docker-installation-1)
 - [Accessing the Admin Status Page](#accessing-the-admin-status-page)
 - [Changelog](#changelog)
-  - [0.0.3 - 2026-11-03](#003---2026-11-03)
+  - [0.1.0 - 2026-12-07](#010---2026-12-07)
+    - [Added](#added)
     - [Changed](#changed)
     - [Removed](#removed)
 - [Translation Status](#translation-status)
@@ -64,7 +65,7 @@ ______________________________________________________________________
 
 | Requirement                                                            | Version constraint |
 | ---------------------------------------------------------------------- | ------------------ |
-| Python                                                                 | `>=3.11,<3.15`     |
+| Python                                                                 | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.2,<6`         |
 | [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
 
@@ -80,7 +81,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth install
 Then install the latest version:
 
 ```bash
-pip install aa-eveonline-sde-admin-page==0.0.3
+pip install aa-eveonline-sde-admin-page==0.1.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings"></a>
@@ -108,7 +109,7 @@ Now, restart your Auth.
 Add the app to your `conf/requirements.txt`:
 
 ```text
-aa-eveonline-sde-admin-page==0.0.3
+aa-eveonline-sde-admin-page==0.1.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings-1"></a>
@@ -143,7 +144,7 @@ virtual environment (venv) of your Alliance Auth installation.
 Then run the following command to update the app:
 
 ```bash
-pip install aa-eveonline-sde-admin-page==0.0.3
+pip install aa-eveonline-sde-admin-page==0.1.0
 ```
 
 And restart your Auth.
@@ -154,7 +155,7 @@ To update your existing installation of AFAT, all you need to do is update the
 respective line in your `conf/requirements.txt` file to the latest version.
 
 ```text
-aa-eveonline-sde-admin-page==0.0.3
+aa-eveonline-sde-admin-page==0.1.0
 ```
 
 Then rebuild your containers:
@@ -174,15 +175,20 @@ interface.
 
 ## Changelog<a name="changelog"></a>
 
-### [0.0.3](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.2...v0.0.3) - 2026-11-03<a name="003---2026-11-03"></a>
+### [0.1.0](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/compare/v0.0.3...v0.1.0) - 2026-12-07<a name="010---2026-12-07"></a>
+
+#### Added<a name="added"></a>
+
+- DataTables column mapping so the columns can be addressed by their names instead of
+  their index
 
 #### Changed<a name="changed"></a>
 
-- Translations updated
+- Bump `django-eveonline-sde` dependency to >=2.0.0
 
 #### Removed<a name="removed"></a>
 
-- Support for Python 3.10
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-eveonline-sde-admin-page/blob/master/CHANGELOG.md).
 

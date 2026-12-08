@@ -25,3 +25,4 @@ alliance_auth.sqlite3
 /*.min.css.map
 /*.min.js
 /*.min.js.map
+/.venv

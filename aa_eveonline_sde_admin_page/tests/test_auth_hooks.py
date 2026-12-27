@@ -4,12 +4,15 @@ from http import HTTPStatus
 # Django
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # Alliance Auth EVE Online SDE Admin Page
-from aa_eveonline_sde_admin_page.tests import BaseTestCase
-from aa_eveonline_sde_admin_page.tests.utils import create_fake_user, random_id
+from aa_eveonline_sde_admin_page.tests import random_id
 
 
-class TestHooks(BaseTestCase):
+class TestHooks(NoSocketsTestCase):
     """
     Test the app hook into allianceauth
     """
@@ -23,15 +26,38 @@ class TestHooks(BaseTestCase):
         super().setUpClass()
 
         # User can access
-        cls.user_with_access = create_fake_user(
+        user_with_access = AuthUtils.create_user(
+            username="Jean Luc Picard",
+        )
+        AuthUtils.add_main_character_2(
+            user=user_with_access,
+            name="Jean Luc Picard",
             character_id=random_id(),
-            character_name="Jean Luc Picard",
-            permissions=["eve_sde.admin_access"],
+            corp_id=2001,
+            corp_name="Wayne Technologies Inc.",
+            corp_ticker="WTE",
+            alliance_id=3001,
+            alliance_name="Wayne Enterprises",
+        )
+        permission = AuthUtils.get_permission_by_name(
+            perm="eve_sde.admin_access",
+        )
+        cls.user_with_access = AuthUtils.add_permissions_to_user(
+            perms=[permission],
+            user=user_with_access,
         )
 
         # User cannot access
-        cls.user_without_access = create_fake_user(
-            character_id=random_id(), character_name="Wesly Crusher"
+        cls.user_without_access = AuthUtils.create_user(username="Wesly Crusher")
+        AuthUtils.add_main_character_2(
+            user=cls.user_without_access,
+            name="Wesly Crusher",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Wayne Technologies Inc.",
+            corp_ticker="WTE",
+            alliance_id=3001,
+            alliance_name="Wayne Enterprises",
         )
 
         cls.html_menu = f"""

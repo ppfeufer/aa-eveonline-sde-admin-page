@@ -20,9 +20,9 @@ class ESDEMenuItem(MenuItemHook):
         # setup menu entry for sidebar
         MenuItemHook.__init__(
             self,
-            _("EVE SDE"),
-            "fa-solid fa-table-list fa-fw",
-            "aa_eveonline_sde_admin_page:index",
+            text=_("EVE SDE"),
+            classes="fa-solid fa-table-list fa-fw",
+            url_name="aa_eveonline_sde_admin_page:index",
             navactive=["aa_eveonline_sde_admin_page:"],
         )
 
@@ -30,7 +30,7 @@ class ESDEMenuItem(MenuItemHook):
         """Render the menu item"""
 
         if request.user.has_perm("eve_sde.admin_access"):
-            return MenuItemHook.render(self, request)
+            return MenuItemHook.render(self, request=request)
 
         return ""
 

@@ -7,17 +7,21 @@ from http import HTTPStatus
 from django.urls import reverse
 from django.utils import timezone
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # EVE Online SDE
-# EVE SDE
 from eve_sde.models import EveSDE, EveSDESection
 
 # Alliance Auth EVE Online SDE Admin Page
-from aa_eveonline_sde_admin_page.tests import BaseTestCase
-from aa_eveonline_sde_admin_page.tests.utils import create_fake_user, random_id
+from aa_eveonline_sde_admin_page.tests import random_id
 
 
-class IndexViewTests(BaseTestCase):
-    """Tests for the index view in aa_eveonline_sde_admin_page."""
+class IndexViewTests(NoSocketsTestCase):
+    """
+    Tests for the index view of the aa_eveonline_sde_admin_page app.
+    """
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -30,13 +34,38 @@ class IndexViewTests(BaseTestCase):
 
         super().setUpClass()
 
-        cls.user_with_access = create_fake_user(
-            character_id=random_id(),
-            character_name="Jean Luc Picard",
-            permissions=["eve_sde.admin_access"],
+        user_with_access = AuthUtils.create_user(
+            username="Jean Luc Picard",
         )
-        cls.user_without_access = create_fake_user(
-            character_id=random_id(), character_name="Wesly Crusher"
+        AuthUtils.add_main_character_2(
+            user=user_with_access,
+            name="Jean Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Wayne Technologies Inc.",
+            corp_ticker="WTE",
+            alliance_id=3001,
+            alliance_name="Wayne Enterprises",
+        )
+        permission = AuthUtils.get_permission_by_name(
+            perm="eve_sde.admin_access",
+        )
+        cls.user_with_access = AuthUtils.add_permissions_to_user(
+            perms=[permission],
+            user=user_with_access,
+        )
+        cls.user_without_access = AuthUtils.create_user(
+            username="Wesly Crusher",
+        )
+        AuthUtils.add_main_character_2(
+            user=cls.user_without_access,
+            name="Wesly Crusher",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Wayne Technologies Inc.",
+            corp_ticker="WTE",
+            alliance_id=3001,
+            alliance_name="Wayne Enterprises",
         )
 
         # create the singleton global settings
@@ -52,39 +81,70 @@ class IndexViewTests(BaseTestCase):
         )
 
     def test_index_requires_login(self):
-        """Unauthenticated users are redirected when accessing the index."""
+        """
+        Unauthenticated users are redirected when accessing the index.
 
-        response = self.client.get(reverse("aa_eveonline_sde_admin_page:index"))
+        :return:
+        """
 
-        self.assertEqual(response.status_code, HTTPStatus.FOUND)
+        response = self.client.get(
+            path=reverse(viewname="aa_eveonline_sde_admin_page:index")
+        )
+
+        self.assertEqual(first=response.status_code, second=HTTPStatus.FOUND)
 
     def test_index_requires_admin_permission(self):
-        """Logged in users without the eve_sde.admin_access permission are redirected."""
+        """
+        Logged in users without the eve_sde.admin_access permission are redirected.
 
+        :return:
+        """
+
+        self.assertFalse(
+            expr=self.user_without_access.has_perm(
+                perm="eve_sde.admin_access",
+            )
+        )
         self.client.force_login(user=self.user_without_access)
 
-        response = self.client.get(reverse("aa_eveonline_sde_admin_page:index"))
-
-        # Django's permission_required decorator redirects to login on failure
-        self.assertEqual(response.status_code, HTTPStatus.FOUND)
+        response = self.client.get(
+            path=reverse(viewname="aa_eveonline_sde_admin_page:index")
+        )
+        self.assertEqual(first=response.status_code, second=HTTPStatus.FORBIDDEN)
 
     def test_index_renders_with_global_and_sections_for_permitted_user(self):
-        """A user with the eve_sde.admin_access permission sees the page with context."""
+        """
+        A user with the eve_sde.admin_access permission sees the page with context.
 
+        :return:
+        """
+
+        self.assertTrue(
+            expr=self.user_with_access.has_perm(
+                perm="eve_sde.admin_access",
+            )
+        )
         self.client.force_login(user=self.user_with_access)
 
-        response = self.client.get(reverse("aa_eveonline_sde_admin_page:index"))
-
-        self.assertEqual(response.status_code, HTTPStatus.OK)
-        self.assertTemplateUsed(response, "aa_eveonline_sde_admin_page/index.html")
+        response = self.client.get(
+            path=reverse(viewname="aa_eveonline_sde_admin_page:index")
+        )
+        self.assertEqual(first=response.status_code, second=HTTPStatus.OK)
+        self.assertTemplateUsed(
+            response=response,
+            template_name="aa_eveonline_sde_admin_page/index.html",
+        )
 
         # context contains the singleton global and the sections queryset
-        self.assertIn("global", response.context)
-        self.assertIn("sections", response.context)
+        self.assertIn(member="global", container=response.context)
+        self.assertIn(member="sections", container=response.context)
 
         global_obj = response.context["global"]
         sections = list(response.context["sections"])
 
-        self.assertIsInstance(global_obj, EveSDE)
-        self.assertGreaterEqual(len(sections), 1)
-        self.assertEqual(sections[0].sde_section, "Test Section")
+        self.assertIsInstance(obj=global_obj, cls=EveSDE)
+        self.assertGreaterEqual(a=len(sections), b=1)
+        self.assertEqual(
+            first=sections[0].sde_section,
+            second="Test Section",
+        )

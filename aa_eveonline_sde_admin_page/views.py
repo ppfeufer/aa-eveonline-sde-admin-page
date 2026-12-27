@@ -13,7 +13,10 @@ from eve_sde.models import EveSDE, EveSDESection
 
 
 @login_required
-@permission_required("eve_sde.admin_access")
+@permission_required(
+    perm="eve_sde.admin_access",
+    raise_exception=True,
+)
 def index(request: WSGIRequest) -> HttpResponse:
     """
     Index view for the EVE SDE admin page.

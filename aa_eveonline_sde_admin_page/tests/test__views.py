@@ -18,13 +18,12 @@ from eve_sde.models import EveSDE, EveSDESection
 from aa_eveonline_sde_admin_page.tests import random_id
 
 
-class IndexViewTests(NoSocketsTestCase):
+class TestIndex(NoSocketsTestCase):
     """
     Tests for the index view of the aa_eveonline_sde_admin_page app.
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
         Set up users and categories
 
@@ -32,40 +31,44 @@ class IndexViewTests(NoSocketsTestCase):
         :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
         user_with_access = AuthUtils.create_user(
-            username="Jean Luc Picard",
+            username="Jean-Luc Picard",
+            disconnect_signals=True,
         )
         AuthUtils.add_main_character_2(
             user=user_with_access,
-            name="Jean Luc Picard",
+            name="Jean-Luc Picard",
             character_id=random_id(),
             corp_id=2001,
-            corp_name="Wayne Technologies Inc.",
-            corp_ticker="WTE",
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
             alliance_id=3001,
-            alliance_name="Wayne Enterprises",
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permission = AuthUtils.get_permission_by_name(
             perm="eve_sde.admin_access",
         )
-        cls.user_with_access = AuthUtils.add_permissions_to_user(
+        self.user_with_access = AuthUtils.add_permissions_to_user(
             perms=[permission],
             user=user_with_access,
         )
-        cls.user_without_access = AuthUtils.create_user(
-            username="Wesly Crusher",
+        self.user_without_access = AuthUtils.create_user(
+            username="Wesley Crusher",
+            disconnect_signals=True,
         )
         AuthUtils.add_main_character_2(
-            user=cls.user_without_access,
-            name="Wesly Crusher",
+            user=self.user_without_access,
+            name="Wesley Crusher",
             character_id=random_id(),
             corp_id=2001,
-            corp_name="Wayne Technologies Inc.",
-            corp_ticker="WTE",
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
             alliance_id=3001,
-            alliance_name="Wayne Enterprises",
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
         # create the singleton global settings
@@ -80,7 +83,7 @@ class IndexViewTests(NoSocketsTestCase):
             total_rows=10,
         )
 
-    def test_index_requires_login(self):
+    def test_index_requires_login(self) -> None:
         """
         Unauthenticated users are redirected when accessing the index.
 
@@ -93,7 +96,7 @@ class IndexViewTests(NoSocketsTestCase):
 
         self.assertEqual(first=response.status_code, second=HTTPStatus.FOUND)
 
-    def test_index_requires_admin_permission(self):
+    def test_index_requires_admin_permission(self) -> None:
         """
         Logged in users without the eve_sde.admin_access permission are redirected.
 
@@ -112,7 +115,7 @@ class IndexViewTests(NoSocketsTestCase):
         )
         self.assertEqual(first=response.status_code, second=HTTPStatus.FORBIDDEN)
 
-    def test_index_renders_with_global_and_sections_for_permitted_user(self):
+    def test_index_renders_with_global_and_sections_for_permitted_user(self) -> None:
         """
         A user with the eve_sde.admin_access permission sees the page with context.
 

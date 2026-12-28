@@ -12,55 +12,60 @@ from allianceauth.utils.testing import NoSocketsTestCase
 from aa_eveonline_sde_admin_page.tests import random_id
 
 
-class TestHooks(NoSocketsTestCase):
+class TestESDEMenuItemRender(NoSocketsTestCase):
     """
     Test the app hook into allianceauth
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
         Set up groups and users
         """
 
-        super().setUpClass()
+        super().setUp()
 
         # User can access
         user_with_access = AuthUtils.create_user(
-            username="Jean Luc Picard",
+            username="Jean-Luc Picard",
+            disconnect_signals=True,
         )
         AuthUtils.add_main_character_2(
             user=user_with_access,
-            name="Jean Luc Picard",
+            name="Jean-Luc Picard",
             character_id=random_id(),
             corp_id=2001,
-            corp_name="Wayne Technologies Inc.",
-            corp_ticker="WTE",
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
             alliance_id=3001,
-            alliance_name="Wayne Enterprises",
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permission = AuthUtils.get_permission_by_name(
             perm="eve_sde.admin_access",
         )
-        cls.user_with_access = AuthUtils.add_permissions_to_user(
+        self.user_with_access = AuthUtils.add_permissions_to_user(
             perms=[permission],
             user=user_with_access,
         )
 
         # User cannot access
-        cls.user_without_access = AuthUtils.create_user(username="Wesly Crusher")
+        self.user_without_access = AuthUtils.create_user(
+            username="Wesley Crusher",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_without_access,
-            name="Wesly Crusher",
+            user=self.user_without_access,
+            name="Wesley Crusher",
             character_id=random_id(),
             corp_id=2001,
-            corp_name="Wayne Technologies Inc.",
-            corp_ticker="WTE",
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
             alliance_id=3001,
-            alliance_name="Wayne Enterprises",
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
-        cls.html_menu = f"""
+        self.html_menu = f"""
             <li class="d-flex flex-wrap m-2 p-2 pt-0 pb-0 mt-0 mb-0 me-0 pe-0">
                 <i class="nav-link fa-solid fa-table-list fa-fw fa-fw align-self-center me-3"></i>
                 <a class="nav-link flex-fill align-self-center me-auto" href="{reverse('aa_eveonline_sde_admin_page:index')}">
@@ -69,7 +74,7 @@ class TestHooks(NoSocketsTestCase):
             </li>
         """
 
-    def test_render_hook_success(self):
+    def test_render_hook_success(self) -> None:
         """
         Test should show the link to the app in the navigation to user with access
 
@@ -84,7 +89,7 @@ class TestHooks(NoSocketsTestCase):
         self.assertEqual(first=response.status_code, second=HTTPStatus.OK)
         self.assertContains(response=response, text=self.html_menu, html=True)
 
-    def test_render_hook_fail(self):
+    def test_render_hook_fail(self) -> None:
         """
         Test should not show the link to the app in the
         navigation to user without access
